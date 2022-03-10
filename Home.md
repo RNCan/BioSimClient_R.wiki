@@ -38,6 +38,13 @@ install.packages("https://sourceforge.net/projects/repiceasource/files/latest", 
 install.packages("https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/latest", repos = NULL,  type="source")
 ~~~
 
+or alternatively, you can install it directly from GitHub through the remote package:
+
+~~~R
+library(remotes)
+install_github("RNCan/BioSimClient_R")
+~~~
+
 ## Examples
 
 The package includes two locations in a data.frame object called twoLocationsInSouthernQuebec. These two locations can be accessed as follows:
