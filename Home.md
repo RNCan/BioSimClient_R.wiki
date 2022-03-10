@@ -14,6 +14,14 @@ The BioSIM package is meant to provide a connection to a Web API that implements
 
 To properly work, the BioSIM package requires the installation of the J4R package, which ensures the connection to Java. Please see the [J4R](https://sourceforge.net/p/repiceasource/wiki/J4R/) webpage for more information about the [installation](https://sourceforge.net/p/repiceasource/wiki/J4R/#how-to-install-the-j4r-package) of J4R and its [requirements](https://sourceforge.net/p/repiceasource/wiki/J4R/#requirements). 
 
+## How to get the sources
+
+Enter the following line in a command line to clone the repository in a subfolder "biosimclient":
+
+~~~
+git clone https://github.com/RNCan/BioSimClient_R biosimclient
+~~~
+
 ## How to install the BioSIM package
 
 The BioSIM package relies on the [J4R](https://sourceforge.net/p/repiceasource/wiki/J4R) package. To make it work you will have to go through the following steps:
