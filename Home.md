@@ -32,7 +32,7 @@ The BioSIM package relies on the [J4R](https://sourceforge.net/p/repiceasource/w
 install.packages("https://sourceforge.net/projects/repiceasource/files/latest", repos = NULL,  type="source")
 ~~~
 
-**2- Then download and install the BioSIM package by copying this line of code in your R console:**
+**2- Then, install the BioSIM package by copying this line of code in your R console:**
 
 ~~~R
 install.packages("https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/latest", repos = NULL,  type="source")
