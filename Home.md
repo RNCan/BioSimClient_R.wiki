@@ -366,7 +366,7 @@ The first line sets the LowerThreshold parameter to 5 instead of its default val
  
  The file [ExampleSpruceBudworm.r](https://sourceforge.net/p/mrnfforesttools/biosimclient/wiki/BioSIM-R/attachment/ExampleSpruceBudworm.r) contains a script that retrieves the development stages of spruce budworms and plots the results on a graph:
  
-<img src="https://user-images.githubusercontent.com/50317186/157569661-2e0b21c7-396d-424d-8a7c-e72d1374ec85.png" alt="spruceBudwormExampleWithTitle" width="700"/>
+<img src="https://user-images.githubusercontent.com/50317186/157569661-2e0b21c7-396d-424d-8a7c-e72d1374ec85.png" alt="spruceBudwormExampleWithTitle" width="500"/>
 
 ### Generating temperatures and precipitation for past periods
 
