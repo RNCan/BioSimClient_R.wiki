@@ -6,7 +6,7 @@ by Mathieu Fortin, Jean-François Lavoie and Rémi Saint-Amant, Canadian Forest 
 
 Fortin, M, and R. Saint-Amant. 2022. Package BioSIM. Version 1.0.0-45. [PDF documentation](https://github.com/RNCan/BioSimClient_R/files/8219458/BioSIM_1.0.0-45.pdf)
 
-##Introduction
+## Introduction
 
 The BioSIM package is meant to provide a connection to a Web API that implements the [BioSIM](https://cfs.nrcan.gc.ca/projects/133) application developed by the Canadian Forest Service. This package is the front-end of a [Java client](https://github.com/RNCan/BioSimClient_Java/wiki) which is implemented in the biosimclient.jar Java library that comes with the R package.  
 
