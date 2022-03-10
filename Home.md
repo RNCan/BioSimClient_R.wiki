@@ -1,6 +1,6 @@
 # R client for BioSIM Web API
 
-by Mathieu Fortin and Rémi Saint-Amant, Canadian Forest Service
+by Mathieu Fortin, Jean-François Lavoie and Rémi Saint-Amant, Canadian Forest Service
 
 ## Documentation and references
 
