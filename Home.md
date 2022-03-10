@@ -34,11 +34,13 @@ install.packages("https://sourceforge.net/projects/repiceasource/files/latest", 
 
 **2- Then, install the BioSIM package by copying this line of code in your R console:**
 
+From the latest release:
+
 ~~~R
-install.packages("https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/latest", repos = NULL,  type="source")
+install.packages("https://github.com/RNCan/BioSimClient_R/releases/download/v1.0.0/BioSIM_1.0.0.tar.gz", repos = NULL,  type="source")
 ~~~
 
-or alternatively, you can install it directly from GitHub through the remotes package:
+or alternatively, you can install the latest revision (which might be a pre-release) directly from GitHub through the remotes package:
 
 ~~~R
 library(remotes)
