@@ -265,7 +265,7 @@ generateWeather(
 
 with the following arguments:
 
-* modelNames: a vector of characters. Should be one or many models listed in the available models (see Section ["List of available models"](https://sourceforge.net/p/mrnfforesttools/biosimclient/wiki/BioSIM-R/#list-of-available-models))
+* modelNames: a vector of characters. Should be one or many models listed in the available models (see Section ["List of available models"](https://github.com/RNCan/BioSimClient_R/wiki#list-of-available-models))
 * fromYr: the starting date (yr) of the period (inclusive)
 * toYr: the ending date (yr) of the period (inclusive)
 * id: a vector with the ids of the plots
@@ -301,7 +301,7 @@ Compared to previous implementations, the generateWeather function allows for mu
 The first line sets the LowerThreshold parameter to 5 instead of its default value of 0. Note that the additionalParms argument is a list instance. We store the additional parameter for the degree-days in this list and we add a null value for the second slot since we do not want any additional parameters for the growing season. The return type is a list with two slots: one for the degree-days and one for the growing season. The DataType column specifies whether the degree-days were calculated from real or simulated data. In this case,, the simulation was run during the growing period of 2021 so that the degree-days for the years prior to 2021 are based on real data. The year 2021 is hybrid in the sense that it is based on real data up to the current date and simulated data for the rest of the year. IMPORTANT: BioSIM databases are updated on a daily basis. 
 
 
-#####For versions prior to 1.0.0
+##### For versions prior to 1.0.0
 
 More specific climate information can be retrieved using the generateModelOutput function which has this signature:
 
@@ -324,7 +324,7 @@ generateModelOutput(
 
 with the following arguments:
 
-* modelName: a character. Should be one of the models listed in the available models (see Section ["List of available models"](https://sourceforge.net/p/mrnfforesttools/biosimclient/wiki/BioSIM-R/#list-of-available-models))
+* modelName: a character. Should be one of the models listed in the available models (see Section ["List of available models"](https://github.com/RNCan/BioSimClient_R/wiki#list-of-available-models))
 * fromYr: the starting date (yr) of the period (inclusive)
 * toYr: the ending date (yr) of the period (inclusive)
 * id: a vector with the ids of the plots
@@ -337,7 +337,7 @@ with the following arguments:
 * climModel: a climatic model (either "RCM4", "GCM4" or "Hadley"). It is set to "RCM4" by default.
 * additionalParms: a set of additional parameters required by the model if relevant. The parameters are listed as input in the description of the model. The default values can be checked using the getModelDefaultParameters function.
 
-**IMPORTANT: ** Note that function getModelOutput is now deprecated since package version 0.3.0-40 because the signature could cause some issues. 
+**IMPORTANT: Note that function getModelOutput is now deprecated since package version 0.3.0-40 because the signature could cause some issues.** 
 
 Getting the degree-days above 5°C for the 2017-2021 period based on the RCP 8.5 and the GCM4 climate model goes like this:
 
