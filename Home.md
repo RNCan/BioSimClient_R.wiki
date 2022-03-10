@@ -38,7 +38,7 @@ install.packages("https://sourceforge.net/projects/repiceasource/files/latest", 
 install.packages("https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/latest", repos = NULL,  type="source")
 ~~~
 
-or alternatively, you can install it directly from GitHub through the remote package:
+or alternatively, you can install it directly from GitHub through the remotes package:
 
 ~~~R
 library(remotes)
