@@ -57,7 +57,7 @@ locations <- BioSIM::twoLocationsInSouthernQuebec
 print(locations)
 ~~~
 
-~~~~
+~~~R
   KeyID   Name Latitude Longitude Elevation
 1     1 Quebec    46.87    -71.25       114
 2     2  Sorel    46.03    -73.12        15
@@ -97,8 +97,7 @@ with the following arguments:
 Getting the normals over the 1981-2010 period for some months goes as follows:
 
 ~~~R
-> summerMean <- getNormals("1981_2010", locations$Name, locations$Latitude, locations$Longitude, locations$Elevation, c("June", "July", "August"))
-> 
+summerMean <- getNormals("1981_2010", locations$Name, locations$Latitude, locations$Longitude, locations$Elevation, c("June", "July", "August"))
 ~~~
 
 The variables of interest are first defined in the vector variables. Then, the function getNormals is called. Note that the arguments rcp and climModel are set to the default values here. Anyway, the 1981-2010 period comes before the 1991-2020 period and consequently, these rcp and climModel arguments have no influence on the results.
@@ -116,14 +115,16 @@ The result of the above call to the function is:
 The functions getMonthlyNormals and getAnnualNormals provide similar results for each month and the whole year, respectively. In both cases, the argument averageOverTheseMonths is omitted as in: 
 
 ~~~R
-> monthlyMeans <- getMonthlyNormals("1981_2010", locations$Name, locations$Latitude, locations$Longitude, locations$Elevation)
-> 
+monthlyMeans <- getMonthlyNormals("1981_2010", locations$Name, locations$Latitude, locations$Longitude, locations$Elevation)
 ~~~
 
 and
 
 ~~~R
-> annualNormals <- getAnnualNormals("1981_2010", locations$Name, locations$Latitude, locations$Longitude, locations$Elevation)
+annualNormals <- getAnnualNormals("1981_2010", locations$Name, locations$Latitude, locations$Longitude, locations$Elevation)
+~~~
+
+~~~R
 > annualNormals
       id latDeg longDeg elevM         TN        TX      P
 1 Quebec  46.87  -71.25   114 -0.1383562  9.331781 1319.0
@@ -138,7 +139,10 @@ and
 The BioSIM application provides a large array of variables derived from the basic climate variables such as temperature and precipitation. The function getModelList() provides the list of the models that can be used in BioSIM to retrieve these derived climate variables. The function requires no argument and is simply called as follows:
 
 ~~~R 
-> getModelList()
+getModelList()
+~~~
+
+~~~R
  [1] "ASCE_ETc_Daily"                                     
  [2] "ASCE_ETcEx_Daily"                                   
  [3] "ASCE_ETsz_Daily"                                    
@@ -221,7 +225,10 @@ The BioSIM application provides a large array of variables derived from the basi
 A description of any model available in BioSIM is available through the getModelHelp function. For instance, with the DegreeDay_Annual model, this function returns:
 
 ~~~R
-> getModelHelp("DegreeDay_Annual")
+getModelHelp("DegreeDay_Annual")
+~~~
+
+~~~R
 Documentation for model:	Degree-Day
 Copyright:	
 Model input extension:	.dd
@@ -254,7 +261,10 @@ Credit:
 Most models have input parameters, which are set to default values. The default values can be checked using the getModelDefaultParameters function. For the DegreeDay_Annual model, the function produces this output in the console:
 
 ~~~R
-> getModelDefaultParameters("DegreeDay_Annual")
+getModelDefaultParameters("DegreeDay_Annual")
+~~~
+
+~~~R
  Method LowerThreshold UpperThreshold         Cutoff      FirstDate       LastDate  SummationType    DDSummation 
            "0"            "0"          "999"            "0"        "01/01"        "12/31"            "1"            "0" 
 >
@@ -301,9 +311,12 @@ with the following arguments:
 Compared to previous implementations, the generateWeather function allows for multiple models to be called at once. For example, getting the degree-days above 5°C and the growing season for the 2017-2021 period based on the RCP 8.5 and the GCM4 climate model goes like this:
 
 ~~~R
-> addParms <- c("LowerThreshold"=5)  ### only for degree-days
-> myClimate <- generateWeather(c("DegreeDay_Annual","GrowingSeason"), 2017, 2021, locations$Name, locations$Latitude, locations$Longitude, locations$Elevation, rcp = "RCP85", climModel = "GCM4", additionalParms = list(addParms, NULL))
-> myClimate$DegreeDay_Annual
+addParms <- c("LowerThreshold"=5)  ### only for degree-days
+myClimate <- generateWeather(c("DegreeDay_Annual","GrowingSeason"), 2017, 2021, locations$Name, locations$Latitude, locations$Longitude, locations$Elevation, rcp = "RCP85", climModel = "GCM4", additionalParms = list(addParms, NULL))
+myClimate$DegreeDay_Annual
+~~~
+
+~~~R
     KeyID Latitude Longitude Elevation Rep Year      DD            DataType
 1  Quebec    46.87    -71.25       114   0 2017 1797.15           Real_Data
 2  Quebec    46.87    -71.25       114   0 2018 1781.00           Real_Data
@@ -362,9 +375,12 @@ with the following arguments:
 Getting the degree-days above 5°C for the 2017-2021 period based on the RCP 8.5 and the GCM4 climate model goes like this:
 
 ~~~R
-> addParms <- c("LowerThreshold"=5)
-> degreeDays <- generateModelOutput("DegreeDay_Annual", 2017, 2021, locations$Name, locations$Latitude, locations$Longitude, locations$Elevation, rcp = "RCP85", climModel = "GCM4", additionalParms = addParms)
-> degreeDays
+addParms <- c("LowerThreshold"=5)
+degreeDays <- generateModelOutput("DegreeDay_Annual", 2017, 2021, locations$Name, locations$Latitude, locations$Longitude, locations$Elevation, rcp = "RCP85", climModel = "GCM4", additionalParms = addParms)
+degreeDays
+~~~
+
+~~~R
     KeyID Latitude Longitude Elevation Rep Year      DD            DataType
 1  Quebec    46.87    -71.25       114   0 2017 1789.10           Real_Data
 2  Quebec    46.87    -71.25       114   0 2018 1774.20           Real_Data
