@@ -1,0 +1,401 @@
+# R client for BioSIM Web API
+
+by Mathieu Fortin and Rémi Saint-Amant, Canadian Forest Service
+
+## Documentation and references
+
+Fortin, M, and R. Saint-Amant. 2022. Package BioSIM. Version 1.0.0-45. [PDF documentation](https://sourceforge.net/p/mrnfforesttools/biosimclient/wiki/BioSIM-R/attachment/BioSIM_1.0.0-45.pdf).  
+
+##Introduction
+
+The BioSIM package is meant to provide a connection to a Web API that implements the [BioSIM](https://cfs.nrcan.gc.ca/projects/133) application developed by the Canadian Forest Service. This package is the front-end of a [Java client](https://github.com/RNCan/BioSimClient_Java/wiki) which is implemented in the biosimclient.jar Java library that comes with the R package.  
+
+## Requirements
+
+To properly work, the BioSIM package requires the installation of the J4R package, which ensures the connection to Java. Please see the [J4R](https://sourceforge.net/p/repiceasource/wiki/J4R/) webpage for more information about the [installation](https://sourceforge.net/p/repiceasource/wiki/J4R/#how-to-install-the-j4r-package) of J4R and its [requirements](https://sourceforge.net/p/repiceasource/wiki/J4R/#requirements). 
+
+## How to install the BioSIM package
+
+The BioSIM package relies on the [J4R](https://sourceforge.net/p/repiceasource/wiki/J4R) package. To make it work you will have to go through the following steps:
+
+**1- Install the J4R package by copying this line of code in your R console:**
+
+~~~R 
+install.packages("https://sourceforge.net/projects/repiceasource/files/latest", repos = NULL,  type="source")
+~~~
+
+**2- Then download and install the BioSIM package by copying this line of code in your R console:**
+
+~~~R
+install.packages("https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/latest", repos = NULL,  type="source")
+~~~
+
+##Examples
+
+The package includes two locations in a data.frame object called twoLocationsInSouthernQuebec. These two locations can be accessed as follows:
+
+~~~R
+> library(BioSIM)
+> locations <- BioSIM::twoLocationsInSouthernQuebec
+> print(locations)
+  KeyID   Name Latitude Longitude Elevation
+1     1 Quebec    46.87    -71.25       114
+2     2  Sorel    46.03    -73.12        15
+>
+~~~
+
+They will be used in the following examples.
+
+### Getting the normals
+
+For normals, the main function in called getNormals(). The signature of the function is this one:
+
+~~~R
+getNormals(
+  period,
+  id,
+  latDeg,
+  longDeg,
+  elevM,
+  averageOverTheseMonths,
+  rcp = "RCP45",
+  climModel = "RCM4"
+)
+~~~
+
+with the following arguments:
+
+* period: a character string representing the period. It is either "1951_1980", "1961_1990", "1971_2000", "1981_2010" up to "2071_2100" by 30-yr period.
+* id: a vector with the ids of the plots
+* latDeg: the latitudes of the plots
+* longDeg: the longitudes of the plots
+* elevM: the elevations of the plots (can contain some NA, in which case BioSim relies on a digital elevation model)
+* averageOverTheseMonths a vector with some months if there is a need for aggregating the climate varibles
+* rcp an representative concentration pathway (either "RCP45" or "RCP85"). By default, the RCP is set to "RCP45". This parameter has no effect for periods prior to 1991-2020.
+*  climModel: a climatic model (either "RCM4", "GCM4" or "Hadley"). By default, the climatic model is set to "RCM4". This parameter has no effect for periods prior to 1991-2020. arguments in order:
+
+Getting the normals over the 1981-2010 period for some months goes as follows:
+
+~~~R
+> summerMean <- getNormals("1981_2010", locations$Name, locations$Latitude, locations$Longitude, locations$Elevation, c("June", "July", "August"))
+> 
+~~~
+
+The variables of interest are first defined in the vector variables. Then, the function getNormals is called. Note that the arguments rcp and climModel are set to the default values here. Anyway, the 1981-2010 period comes before the 1991-2020 period and consequently, these rcp and climModel arguments have no influence on the results.
+
+The result of the above call to the function is:
+
+~~~R
+> summerMean
+      id latDeg longDeg elevM       TN       TX     P
+1 Quebec  46.87  -71.25   114 12.52065 23.38587 363.7
+2  Sorel  46.03  -73.12    15 14.74891 25.24674 302.9
+> 
+~~~
+
+The functions getMonthlyNormals and getAnnualNormals provide similar results for each month and the whole year, respectively. In both cases, the argument averageOverTheseMonths is omitted as in: 
+
+~~~R
+> monthlyMeans <- getMonthlyNormals("1981_2010", locations$Name, locations$Latitude, locations$Longitude, locations$Elevation)
+> 
+~~~
+
+and
+
+~~~R
+> annualNormals <- getAnnualNormals("1981_2010", locations$Name, locations$Latitude, locations$Longitude, locations$Elevation)
+> annualNormals
+      id latDeg longDeg elevM         TN        TX      P
+1 Quebec  46.87  -71.25   114 -0.1383562  9.331781 1319.0
+2  Sorel  46.03  -73.12    15  1.6958904 11.370411 1033.4
+> 
+~~~
+
+### Getting other variables in BioSIM
+
+#### List of available models
+
+The BioSIM application provides a large array of variables derived from the basic climate variables such as temperature and precipitation. The function getModelList() provides the list of the models that can be used in BioSIM to retrieve these derived climate variables. The function requires no argument and is simply called as follows:
+
+~~~R 
+> getModelList()
+ [1] "ASCE_ETc_Daily"                                     
+ [2] "ASCE_ETcEx_Daily"                                   
+ [3] "ASCE_ETsz_Daily"                                    
+ [4] "BlueStainVariables"                                 
+ [5] "BudBurst"                                           
+ [6] "CCBio_Annual"                                       
+ [7] "CCBio_Monthly"                                      
+ [8] "Climate_Moisture_Index_Monthly"                     
+ [9] "Climate_Mosture_Index_Annual"                       
+[10] "Climatic_Annual"                                    
+[11] "Climatic_Daily"                                     
+[12] "Climatic_Monthly"                                   
+[13] "ClimaticEx_Daily"                                   
+[14] "ClimaticQc_Annual"                                  
+[15] "ClimaticWind_Annual"                                
+[16] "ClimaticWind_Monthly"                               
+[17] "DegreeDay_Annual"        
+[18] "DegreeDay_Daily"                                    
+[19] "DegreeDay_Monthly"                                  
+[20] "EmeraldAshBorer"                                    
+[21] "EmeraldAshBorerColdHardiness_Annual"                
+[22] "EuropeanElmScale"                                   
+[23] "FallCankerworms"                                    
+[24] "FWI_Annual"                                         
+[25] "FWI_Daily"                                          
+[26] "FWI_Monthly"                                        
+[27] "FWI_Drought_Code_Daily"                             
+[28] "FWI_Drought_Code_Monthly"                           
+[29] "FWI_Drought_Code_Fixe_Daily"                        
+[30] "FWI_Drought_Code_Fixe_Monthly"                      
+[31] "GrowingSeason"                                      
+[32] "Gypsy_Moth_Seasonality"                             
+[33] "HemlockLooper"                                      
+[34] "HemlockLooperRemi"                                  
+[35] "HemlockWoollyAdelgid_Annual"                        
+[36] "HemlockWoollyAdelgid_Daily"                         
+[37] "Jackpine_Budworm"                                   
+[38] "LaricobiusNigrinus"                                 
+[39] "MPB_Cold_Tolerance_Annual"                          
+[40] "MPB_Cold_Tolerance_Daily"                           
+[41] "MPB_SLR"                                            
+[42] "ObliqueBandedLeafroller"                            
+[43] "PlantHardinessCanada"                               
+[44] "PlantHardinessUSA"                                  
+[45] "Potential_Evapotranspiration_Annual"                
+[46] "Potential_Evapotranspiration_Daily"                 
+[47] "Potential_Evapotranspiration_Monthly"               
+[48] "Potential_Evapotranspiration_Ex_Annual"             
+[49] "Potential_Evapotranspiration_Ex_Daily"              
+[50] "Potential_Evapotranspiration_Ex_Monthly"            
+[51] "ReverseDegreeDay_Annual"                            
+[52] "SnowMelt_Monthly"                                   
+[53] "Soil_Moisture_Index_Annual"                         
+[54] "Soil_Moisture_Index_Daily"                          
+[55] "Soil_Moisture_Index_Monthly"                        
+[56] "Soil_Moisture_Index_QL_Annual"                      
+[57] "Soil_Moisture_Index_QL_Daily"                       
+[58] "Soil_Moisture_Index_QL_Monthly"                     
+[59] "SpringCankerworms"                                  
+[60] "Spruce_Budworm_Biology_Annual"                      
+[61] "Spruce_Budworm_Biology"                             
+[62] "Spruce_Budworm_Manitoba"                            
+[63] "SpruceBeetle"                                       
+[64] "Standardised_Precipitation_Evapotranspiration_Index"
+[65] "TminTairTmax_Daily"                                 
+[66] "Tranosema_OBL_SBW_daily"                            
+[67] "VaporPressureDeficit_Annual"                        
+[68] "VaporPressureDeficit_Daily"                         
+[69] "VaporPressureDeficit_Monthly"                       
+[70] "Western_Spruce_Budworm_annual"                      
+[71] "Western_Spruce_Budworm"                             
+[72] "WhitemarkedTussockMoth"                             
+[73] "WhitePineWeevil"                                    
+[74] "Yellowheaded_Spruce_Sawfly"                   
+> 
+~~~
+
+#### Description of a particular model
+
+A description of any model available in BioSIM is available through the getModelHelp function. For instance, with the DegreeDay_Annual model, this function returns:
+
+~~~R
+> getModelHelp("DegreeDay_Annual")
+Documentation for model:	Degree-Day
+Copyright:	
+Model input extension:	.dd
+Description:
+Versatile degree-day model
+
+Weather Input Variables:	TN T TX
+
+Input:
+	Method:	Method of degree-day computation.See documentation.
+	LowerThreshold:	The temperature below which accumulation stops.
+	UpperThreshold:	The temperature above which the rate of growth or development begins to decrease or stop as determined by the cutoff method.
+	Cutoff:	A modification in relation to the threshold. See documentation.
+	FirstDate:	First date (mm/dd) of accumlation for each years
+	LastDate:	Last date (mm/dd) of accumlation for each years
+	SummationType:	Cumulative or not.
+	DDSummation:	For reverse degree-day compatibility
+
+Output type:	Annual
+
+Output:
+	DD (°C·d):	Degree-day. See documentation. []
+
+Credit:
+>
+~~~
+
+#### Model default parameters 
+
+Most models have input parameters, which are set to default values. The default values can be checked using the getModelDefaultParameters function. For the DegreeDay_Annual model, the function produces this output in the console:
+
+~~~R
+> getModelDefaultParameters("DegreeDay_Annual")
+ Method LowerThreshold UpperThreshold         Cutoff      FirstDate       LastDate  SummationType    DDSummation 
+           "0"            "0"          "999"            "0"        "01/01"        "12/31"            "1"            "0" 
+>
+~~~
+
+#### Getting the degree-days
+
+##### For version 1.0.0
+
+More specific climate information can be retrieved using the generateWeather function which has this signature:
+
+~~~R
+generateWeather(
+    modelNames,
+    fromYr,
+    toYr,
+    id,
+    latDeg,
+    longDeg,
+    elevM = rep(NA, length(longDeg)),
+    rep = 1,
+    repModel = 1,
+    rcp = "RCP45",
+    climModel = "RCM4",
+    additionalParms = NULL
+)
+~~~
+
+with the following arguments:
+
+* modelNames: a vector of characters. Should be one or many models listed in the available models (see Section ["List of available models"](https://sourceforge.net/p/mrnfforesttools/biosimclient/wiki/BioSIM-R/#list-of-available-models))
+* fromYr: the starting date (yr) of the period (inclusive)
+* toYr: the ending date (yr) of the period (inclusive)
+* id: a vector with the ids of the plots
+* latDeg: the latitudes of the plots
+* longDeg: the longitudes of the plots
+* elevM: the elevations of the plots (can contain some NA, or can be null, in which cases BioSim relies on a digital elevation model)
+* isEphemeral a logical. If set to true, the generated climate is not stored on the server, which implies a greater computational burden and inconsistencies if different models are applied on the same locations. By default, the ephemeral mode is on.
+* rep: number of replicates of generated climate (is set to 1 by default)
+* rcp: an representative concentration pathway (either "RCP45" or "RCP85"). It is set to "RCP45" by default.
+* climModel: a climatic model (either "RCM4", "GCM4" or "Hadley"). It is set to "RCM4" by default.
+* additionalParms: a list of named vectors standing for the additional parameters. The default values for each model can be checked using the getModelDefaultParameters function.
+
+Compared to previous implementations, the generateWeather function allows for multiple models to be called at once. For example, getting the degree-days above 5°C and the growing season for the 2017-2021 period based on the RCP 8.5 and the GCM4 climate model goes like this:
+
+~~~R
+> addParms <- c("LowerThreshold"=5)  ### only for degree-days
+> myClimate <- generateWeather(c("DegreeDay_Annual","GrowingSeason"), 2017, 2021, locations$Name, locations$Latitude, locations$Longitude, locations$Elevation, rcp = "RCP85", climModel = "GCM4", additionalParms = list(addParms, NULL))
+> myClimate$DegreeDay_Annual
+    KeyID Latitude Longitude Elevation Rep Year      DD            DataType
+1  Quebec    46.87    -71.25       114   0 2017 1797.15           Real_Data
+2  Quebec    46.87    -71.25       114   0 2018 1781.00           Real_Data
+3  Quebec    46.87    -71.25       114   0 2019 1603.50           Real_Data
+4  Quebec    46.87    -71.25       114   0 2020 1780.70           Real_Data
+5  Quebec    46.87    -71.25       114   0 2021 2044.10 Real_Data/Simulated
+6   Sorel    46.03    -73.12        15   0 2017 2396.45           Real_Data
+7   Sorel    46.03    -73.12        15   0 2018 2390.85           Real_Data
+8   Sorel    46.03    -73.12        15   0 2019 2163.70           Real_Data
+9   Sorel    46.03    -73.12        15   0 2020 2371.65           Real_Data
+10  Sorel    46.03    -73.12        15   0 2021 2593.25 Real_Data/Simulated
+> 
+~~~
+
+The first line sets the LowerThreshold parameter to 5 instead of its default value of 0. Note that the additionalParms argument is a list instance. We store the additional parameter for the degree-days in this list and we add a null value for the second slot since we do not want any additional parameters for the growing season. The return type is a list with two slots: one for the degree-days and one for the growing season. The DataType column specifies whether the degree-days were calculated from real or simulated data. In this case,, the simulation was run during the growing period of 2021 so that the degree-days for the years prior to 2021 are based on real data. The year 2021 is hybrid in the sense that it is based on real data up to the current date and simulated data for the rest of the year. IMPORTANT: BioSIM databases are updated on a daily basis. 
+
+
+#####For versions prior to 1.0.0
+
+More specific climate information can be retrieved using the generateModelOutput function which has this signature:
+
+~~~R
+generateModelOutput(
+  modelName,
+  fromYr,
+  toYr,
+  id,
+  latDeg,
+  longDeg,
+  elevM = rep(NA, length(longDeg)),
+  isEphemeral = T,
+  rep = 1,
+  rcp = "RCP45",
+  climModel = "RCM4",
+  additionalParms = NULL
+)
+~~~
+
+with the following arguments:
+
+* modelName: a character. Should be one of the models listed in the available models (see Section ["List of available models"](https://sourceforge.net/p/mrnfforesttools/biosimclient/wiki/BioSIM-R/#list-of-available-models))
+* fromYr: the starting date (yr) of the period (inclusive)
+* toYr: the ending date (yr) of the period (inclusive)
+* id: a vector with the ids of the plots
+* latDeg: the latitudes of the plots
+* longDeg: the longitudes of the plots
+* elevM: the elevations of the plots (can contain some NA, or can be null, in which cases BioSim relies on a digital elevation model)
+* isEphemeral a logical. If set to true, the generated climate is not stored on the server, which implies a greater computational burden and inconsistencies if different models are applied on the same locations. By default, the ephemeral mode is on.
+* rep: number of replicates of generated climate (is set to 1 by default)
+* rcp: an representative concentration pathway (either "RCP45" or "RCP85"). It is set to "RCP45" by default.
+* climModel: a climatic model (either "RCM4", "GCM4" or "Hadley"). It is set to "RCM4" by default.
+* additionalParms: a set of additional parameters required by the model if relevant. The parameters are listed as input in the description of the model. The default values can be checked using the getModelDefaultParameters function.
+
+**IMPORTANT: ** Note that function getModelOutput is now deprecated since package version 0.3.0-40 because the signature could cause some issues. 
+
+Getting the degree-days above 5°C for the 2017-2021 period based on the RCP 8.5 and the GCM4 climate model goes like this:
+
+~~~R
+> addParms <- c("LowerThreshold"=5)
+> degreeDays <- generateModelOutput("DegreeDay_Annual", 2017, 2021, locations$Name, locations$Latitude, locations$Longitude, locations$Elevation, rcp = "RCP85", climModel = "GCM4", additionalParms = addParms)
+> degreeDays
+    KeyID Latitude Longitude Elevation Rep Year      DD            DataType
+1  Quebec    46.87    -71.25       114   0 2017 1789.10           Real_Data
+2  Quebec    46.87    -71.25       114   0 2018 1774.20           Real_Data
+3  Quebec    46.87    -71.25       114   0 2019 1595.50           Real_Data
+4  Quebec    46.87    -71.25       114   0 2020 1793.00 Real_Data/Simulated
+5  Quebec    46.87    -71.25       114   0 2021 1989.80           Simulated
+6   Sorel    46.03    -73.12        15   0 2017 2396.45           Real_Data
+7   Sorel    46.03    -73.12        15   0 2018 2390.85           Real_Data
+8   Sorel    46.03    -73.12        15   0 2019 2180.45           Real_Data
+9   Sorel    46.03    -73.12        15   0 2020 2372.20 Real_Data/Simulated
+10  Sorel    46.03    -73.12        15   0 2021 2474.60           Simulated
+> 
+~~~
+
+The first line sets the LowerThreshold parameter to 5 instead of its default value of 0. This additional parameter is passed to the function which returns the degree-days by year for the two locations. The DataType column specifies whether the degree-days were calculated from real or simulated data. In this case,, the simulation was run during the growing period of 2020 so that the degree-days for the years prior to 2020 are based on real data, whereas those for 2021 are based on simulated data. The year 2020 is hybrid in the sense that it is based on real data up to the current date and simulated data for the rest of the year. IMPORTANT: BioSIM databases are updated on a daily basis. In 2021, the degree-days for 2020 will rely on real data only. 
+
+
+### An example of script for spruce budworm development stages
+ 
+ The file [ExampleSpruceBudworm.r](https://sourceforge.net/p/mrnfforesttools/biosimclient/wiki/BioSIM-R/attachment/ExampleSpruceBudworm.r) contains a script that retrieves the development stages of spruce budworms and plots the results on a graph:
+ 
+[[img src=spruceBudwormExampleWithTitle.png width="700"]]
+
+
+### Generating temperatures and precipitation for past periods
+
+By default, the generateWeather function retrieves the observed climate variables up to the current date and generates climate variables based on the normals for future dates . It may happen that generating climate variables for past dates is necessary. The biosimclient.config function makes it possible to enable this feature. Here is an example:
+
+~~~R
+biosimclient.config(forceClimateGenerationEnabled = T)
+ClimaticQc_Annual <- generateWeather("ClimaticQc_Annual",
+                                    1981, 
+                                    2010,
+                                    locations$Name,
+                                    locations$Latitude,
+                                    locations$Longitude,
+                                    locations$Elevation,
+                                    rep=10)$ClimaticQc_Annual
+biosimclient.config()
+~~~
+
+The first call to the biosimclient.config function enables the weather generation for past periods. Then, the generateWeather function is called on the 1981-2010 period. Instead of relying on observations, the function generates the climate variables for the period and then applies the ClimaticQc_Annual model on these variables. The final call to the biosimclient.config function resets the configuration so that observed climate variables are used by default for past periods. 
+
+# Version history
+
+Date | Version released | Features and bugs fixed | Comments
+---------- | ---------- | ---------- | ------ 
+2022-02-10 | [1.0.0-48](https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/BioSIM_1.0.0-48.tar.gz/download) | Bugs [#40](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/40/), [#41](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/41/) | Refactoring to comply with the new server implementation in C#
+2021-10-28 | [0.3.0-41](https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/BioSIM_0.3.0-41.tar.gz/download) | Bug [#39](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/39/) | Deprecating function getModelOutput and creating new generateModelOutput function with better signature.
+2021-06-07 | [0.3.0-38](https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/BioSIM_0.3.0-38.tar.gz/download) | Features [#13](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/13/), [#15](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/15/), [#16](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/16/), [#18](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/18/), [#21](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/21/), [#22](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/22/), [#23](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/23/), [#25](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/25/), [#26](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/26/), [#30](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/30/), [#37](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/37/) and Bugs [#19](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/19/), [#24](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/24/), [#31](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/31/), [#34](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/34/) | Internal handling of the variables, adding a configuration function, adding a replication argument for the model in the modelOutput function. Now depends on J4R 1.1.0.
+2020-08-27 | [0.2.0](https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/BioSIM_0.2.0-13.tar.gz/download)  | Features [#4](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/4/), [#5](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/5/), [#6](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/6/), [#7](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/7/), [#8](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/8/), [#9](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/9/), [#10](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/10/), and [#11](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/11/) and Bug [#12](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/12/) | 
+2020-05-06 | 0.1.0  | | First stable version
+
+
