@@ -52,9 +52,12 @@ install_github("RNCan/BioSimClient_R")
 The package includes two locations in a data.frame object called twoLocationsInSouthernQuebec. These two locations can be accessed as follows:
 
 ~~~R
-> library(BioSIM)
-> locations <- BioSIM::twoLocationsInSouthernQuebec
-> print(locations)
+library(BioSIM)
+locations <- BioSIM::twoLocationsInSouthernQuebec
+print(locations)
+~~~
+
+~~~~
   KeyID   Name Latitude Longitude Elevation
 1     1 Quebec    46.87    -71.25       114
 2     2  Sorel    46.03    -73.12        15
