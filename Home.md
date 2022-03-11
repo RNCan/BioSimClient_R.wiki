@@ -26,21 +26,14 @@ git clone https://github.com/RNCan/BioSimClient_R biosimclient
 
 The BioSIM package relies on the [J4R](https://sourceforge.net/p/repiceasource/wiki/J4R) package. To make it work you will have to go through the following steps:
 
-**1- Install the J4R package by copying this line of code in your R console:**
+**1- Install the J4R package by copying these lines in your R console:**
 
 ~~~R 
-install.packages("https://sourceforge.net/projects/repiceasource/files/latest", repos = NULL,  type="source")
+library(remotes)
+install_github("CWFC-CCFB/J4R")
 ~~~
 
-**2- Then, install the BioSIM package by copying this line of code in your R console:**
-
-From the latest release:
-
-~~~R
-install.packages("https://github.com/RNCan/BioSimClient_R/releases/download/v1.0.0/BioSIM_1.0.0.tar.gz", repos = NULL,  type="source")
-~~~
-
-or alternatively, you can install the latest revision (which might be a pre-release) directly from GitHub through the remotes package:
+**2- Then, install the BioSIM package by copying these lines in your R console:**
 
 ~~~R
 library(remotes)
