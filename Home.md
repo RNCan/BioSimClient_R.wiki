@@ -4,7 +4,7 @@ by Mathieu Fortin, Jean-François Lavoie and Rémi Saint-Amant, Canadian Forest 
 
 ## Documentation and references
 
-Fortin, M, and R. Saint-Amant. 2022. Package BioSIM. Version 1.0.0-45. [PDF documentation](https://github.com/RNCan/BioSimClient_R/files/8219458/BioSIM_1.0.0-45.pdf)
+Fortin, M, and R. Saint-Amant. 2022. Package BioSIM. Version 1.0.0-45. [PDF documentation](https://github.com/RNCan/BioSimClient_R/files/8371334/BioSIM_1.0.1.pdf)
 
 ## Introduction
 
