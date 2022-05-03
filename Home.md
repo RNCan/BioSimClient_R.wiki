@@ -29,15 +29,13 @@ The BioSIM package relies on the [J4R](https://github.com/CWFC-CCFB/J4R/wiki) pa
 **1- Install the J4R package by copying these lines in your R console:**
 
 ~~~R 
-library(remotes)
-install_github("CWFC-CCFB/J4R")
+install.packages("https://sourceforge.net/projects/repiceasource/files/latest/download", repos = NULL,  type="source")
 ~~~
 
 **2- Then, install the BioSIM package by copying these lines in your R console:**
 
 ~~~R
-library(remotes)
-install_github("RNCan/BioSimClient_R")
+install.packages("https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/latest/download", repos = NULL,  type="source")
 ~~~
 
 ## Examples
