@@ -4,7 +4,9 @@ by Mathieu Fortin, Jean-François Lavoie and Rémi Saint-Amant, Canadian Forest 
 
 ## Documentation and references
 
-Fortin, M, and R. Saint-Amant. 2022. Package BioSIM. Version 1.0.1. [PDF documentation](https://github.com/RNCan/BioSimClient_R/files/8371334/BioSIM_1.0.1.pdf)
+Fortin, M. and R. Saint-Amant. 2022. Package BioSIM. Version 1.0.1. [PDF documentation](https://github.com/RNCan/BioSimClient_R/files/8371334/BioSIM_1.0.1.pdf)
+
+Fortin, M., J.-F. Lavoie, J. Régnière and R. Saint-Amant. 2022. A Web API for weather generation and pest development simulation in North America. Environmental Modelling & Software 157: 105476 doi: [10.1016/j.envsoft.2022.105476](https://doi.org/10.1016/j.envsoft.2022.105476) (Open Access)
 
 ## Introduction
 
