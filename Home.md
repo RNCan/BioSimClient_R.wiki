@@ -12,6 +12,8 @@ Fortin, M., J.-F. Lavoie, J. Régnière and R. Saint-Amant. 2022. A Web API for 
 
 The BioSIM package is meant to provide a connection to a Web API that implements the [BioSIM](https://cfs.nrcan.gc.ca/projects/133) application developed by the Canadian Forest Service. This package is the front-end of a [Java client](https://github.com/RNCan/BioSimClient_Java/wiki) which is implemented in the biosimclient.jar Java library that comes with the R package.  
 
+The news regarding the Web API are available at [https://github.com/RNCan/BioSimClient_CSharp/wiki#news](https://github.com/RNCan/BioSimClient_CSharp/wiki#news).
+
 ## Requirements
 
 To properly work, the BioSIM package requires the installation of the J4R package, which ensures the connection to Java. Please see the [J4R](https://github.com/CWFC-CCFB/J4R/wiki) webpage for more information about the [installation](https://github.com/CWFC-CCFB/J4R/wiki#how-to-install-the-j4r-package) of J4R and its [requirements](https://github.com/CWFC-CCFB/J4R/wiki#requirements). 
