@@ -440,7 +440,7 @@ Weather <- generateWeather("Climatic_Monthly", fromYr = 1950, toYr = 2100, id = 
 Climatic_Monthly <- Weather$Climatic_Monthly
 require(ggplot2)
 ggplot() +
-  geom_point(aes(y=MeanRelH, x=Year), Climatic_Monthly[which(ClimateMonthly$Month==7),]) +
+  geom_point(aes(y=MeanRelH, x=Year), Climatic_Monthly[which(Climatic_Monthly$Month==7),]) +
   geom_vline(xintercept = 2023) +
   ggtitle("Observed and predicted mean relative humidity in July") +
   ylab("Mean relative humidity (%)") +
