@@ -429,6 +429,29 @@ biosimclient.config()
 
 The first call to the biosimclient.config function enables the weather generation for past periods. Then, the generateWeather function is called on the 1981-2010 period. Instead of relying on observations, the function generates the climate variables for the period and then applies the ClimaticQc_Annual model on these variables. The final call to the biosimclient.config function resets the configuration so that observed climate variables are used by default for past periods. 
 
+### Past and future relative humidity in BC
+
+BioSIM can be used for retrieving the information on past climate as well as for predicting future climate. In this example, we are interested in the relative humidity in an area close to Kamloops, BC. The code sample is this one:
+
+~~~R
+require(BioSIM)
+getModelHelp("Climatic_Monthly")
+Weather <- generateWeather("Climatic_Monthly", fromYr = 1950, toYr = 2100, id = "Around_Kamloops", latDeg = 51, longDeg = -120)
+Climatic_Monthly <- Weather$Climatic_Monthly
+require(ggplot2)
+ggplot() +
+  geom_point(aes(y=MeanRelH, x=Year), Climatic_Monthly[which(ClimateMonthly$Month==7),]) +
+  geom_vline(xintercept = 2023) +
+  ggtitle("Observed and predicted mean relative humidity in July") +
+  ylab("Mean relative humidity (%)") +
+  ylim(40,80)
+~~~
+
+The generateWeather function produces a list with a single entry whose name is that of the model "Climatic_Monthly". This entry is actually a data.frame instance with the monthly means from 1950 to 2100. In the call to the ggplot function, the condition "ClimateMonthly$Month == 7" produces a subset of climatic means for the month of July. The code yields this graph:
+
+![RelHBC](https://github.com/RNCan/BioSimClient_R/assets/50317186/97c9f17d-cc31-4fb4-ac9f-6dcde8746cd7)
+
+
 # Version history
 
 Date | Version released | Features and bugs fixed | Comments
