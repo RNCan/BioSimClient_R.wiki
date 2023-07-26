@@ -447,7 +447,7 @@ ggplot() +
   ylim(40,80)
 ~~~
 
-The generateWeather function produces a list with a single entry whose name is that of the model "Climatic_Monthly". This entry is actually a data.frame instance with the monthly means from 1950 to 2100. In the call to the ggplot function, the condition "ClimateMonthly$Month == 7" produces a subset of climatic means for the month of July. The code yields this graph:
+The generateWeather function produces a list with a single entry whose name is that of the model "Climatic_Monthly". This entry is actually a data.frame instance with the monthly means from 1950 to 2100. In the call to the ggplot function, the condition "Climatic_Monthly$Month==7" produces a subset of climatic means for the month of July. The code yields this graph:
 
 ![RelHBC](https://github.com/RNCan/BioSimClient_R/assets/50317186/97c9f17d-cc31-4fb4-ac9f-6dcde8746cd7)
 
