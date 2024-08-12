@@ -456,6 +456,7 @@ The generateWeather function produces a list with a single entry whose name is t
 
 Date | Version released | Features and bugs fixed | Comments
 ---------- | ---------- | ---------- | ------ 
+2024-08-12 | [1.0.5](https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/BioSIM_1.0.5.tar.gz/download) | Bug [#BioSimJava2](https://github.com/RNCan/BioSimClient_Java/issues/2)
 2023-06-15 | [1.0.4](https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/BioSIM_1.0.4.tar.gz/download) | Bug [#GH5](https://github.com/RNCan/BioSimClient_R/issues/5) | Server message is no longer displayed after each function call.
 2023-06-11 | [1.0.3](https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/BioSIM_1.0.3.tar.gz/download) | Bug [#GH2](https://github.com/RNCan/BioSimClient_R/issues/2) and Feature [#GH3](https://github.com/RNCan/BioSimClient_R/issues/3) | Observed normals for 1991-2020 are now available. Using citation("BioSIM") now provides the appropriate reference for citation.
 2022-02-10 | [1.0.0](https://github.com/RNCan/BioSimClient_R/releases/download/v1.0.0/BioSIM_1.0.0.tar.gz) | Bugs [#40](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/40/), [#41](https://sourceforge.net/p/mrnfforesttools/biosimclient/tickets/41/) | Refactoring to comply with the new server implementation in C#
