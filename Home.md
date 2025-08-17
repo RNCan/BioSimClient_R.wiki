@@ -1,4 +1,4 @@
-# R client for BioSIM Web API
+# An R client for BioSIM Web API
 
 by Mathieu Fortin, Jean-François Lavoie and Rémi Saint-Amant, Canadian Forest Service
 
@@ -7,6 +7,10 @@ by Mathieu Fortin, Jean-François Lavoie and Rémi Saint-Amant, Canadian Forest 
 Fortin, M. and R. Saint-Amant. 2022. Package BioSIM. Version 1.0.1. [PDF documentation](https://github.com/RNCan/BioSimClient_R/files/8371334/BioSIM_1.0.1.pdf)
 
 Fortin, M., J.-F. Lavoie, J. Régnière and R. Saint-Amant. 2022. A Web API for weather generation and pest development simulation in North America. Environmental Modelling & Software 157: 105476 doi: [10.1016/j.envsoft.2022.105476](https://doi.org/10.1016/j.envsoft.2022.105476) (Open Access)
+
+## Status of the Web API
+
+From time to time, the Web API has to go offline for maintenance. Please visit https://github.com/RNCan/BioSimClient_CSharp/wiki#news to get aware of planned maintenance windows as well as the current status of the Web API. 
 
 ## Introduction
 
