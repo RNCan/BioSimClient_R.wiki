@@ -48,6 +48,20 @@ install.packages("https://sourceforge.net/projects/repiceasource/files/latest/do
 install.packages("https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/latest/download", repos = NULL,  type="source")
 ~~~
 
+**IMPORTANT**: With R version 4.6.0, the installation of the two packages may trigger a warning of this type:
+
+~~~
+Warning messages:
+1: In system(cmd, intern = TRUE) :
+  running command 'tar.exe -tf "https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/latest/download"' had status 1
+2: In min(n) : no non-missing arguments to min; returning Inf
+3: In untar(packagePath, files = descPath, exdir = tmpdir) :
+  ‘tar.exe -xf "https://sourceforge.net/projects/biosimclient.mrnfforesttools.p/files/latest/download" -C "C:/myTempFile"’ returned error code 1
+~~~
+
+Do not pay attention to this warning. The installation should be successful. 
+
+
 ### Install latest version from GitHub (alternative)
 
 Alternatively, the latest version of the BioSIM package can be installed from GitHub:
